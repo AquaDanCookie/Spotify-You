@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs Spotify You into Spicetify and applies it.
-# Usage: ./install.sh ["Spotify You Vibrant"]
+# Usage: ./install.sh ["Spotify You Blur"]
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

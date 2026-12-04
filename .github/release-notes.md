@@ -1,10 +1,9 @@
-Spotify You 0.1.0 is the first release of the theme.
+Spotify You 0.1.1 makes the vibrant colours the main scheme.
 
-## Highlights
+## Changes
 
-- Album colours from the playing cover, with a near-black neutral palette for white, black and grey covers
-- Four colour schemes: Spotify You, Gradient, Blur and Vibrant
-- Rounded sidebar, main view and player bar, with play buttons in the album accent
-- Full 9:16 Canvas frame, and a search dropdown that stays above the playlist bar
+- The `Spotify You` scheme now has the colours of the former `Spotify You Vibrant` scheme, which is gone. The themes are `Spotify You`, `Spotify You Gradient` and `Spotify You Blur`.
+- If you had Vibrant selected, run `spicetify config color_scheme "Spotify You"` and `spicetify apply` after updating.
+- New screenshots with red, green and blue album covers.
 
 Unpack the archive and run `./install.sh`. For previews, scheme switching and colour editing, pair it with [Spotify Theme Studio](https://github.com/AquaDanCookie/Spotify-Theme-Studio).

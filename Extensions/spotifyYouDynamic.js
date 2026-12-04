@@ -153,7 +153,7 @@
     let coverOpacity = "0";
     let coverBrightness = "1";
 
-    if (mode === "vibrant") {
+    if (mode === "main") {
       bgS = clamp(s * 0.72, 0.18, 0.42) * w;
       accentS = clamp(Math.max(s, 0.55) + 0.08, 0.55, 0.9) * (0.3 + 0.7 * w);
       accentL = clamp(l + 0.22, 0.62, 0.78);
@@ -190,7 +190,7 @@
     const accent = hslToHex(h, accentS, accentL);
     const accentActive = hslToHex(h, accentS, clamp(accentL + 0.08, 0, 0.86));
     const text = hslToHex(h, textSat, textL);
-    const subtext = hslToHex(h, Math.min(0.14, s * 0.3) * w, mode === "vibrant" ? 0.72 : 0.68);
+    const subtext = hslToHex(h, Math.min(0.14, s * 0.3) * w, mode === "main" ? 0.72 : 0.68);
     const card = bg(h, bgS, bgL.card);
     const main = bg(h, bgS, bgL.main);
 
@@ -364,13 +364,7 @@
     lastThemeActive = true;
 
     const scheme = String(Spicetify?.Config?.color_scheme || "").toLowerCase();
-    const mode = scheme.includes("gradient")
-      ? "gradient"
-      : scheme.includes("blur")
-        ? "blur"
-        : scheme.includes("vibrant")
-          ? "vibrant"
-          : "base";
+    const mode = scheme.includes("gradient") ? "gradient" : scheme.includes("blur") ? "blur" : "main";
 
     const item = Spicetify?.Player?.data?.item;
     const url = imageUrl(item);

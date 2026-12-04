@@ -17,8 +17,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshot-colour.jpg?v=1" alt="Spotify You on a green album cover, with the whole interface tinted green" width="49%">
-  <img src="docs/screenshot-white.jpg?v=1" alt="Spotify You on a white album cover, with a near-black neutral interface" width="49%">
+  <img src="docs/screenshot-red.jpg?v=1" alt="Spotify You playing a red album cover, with the interface tinted red" width="32%">
+  <img src="docs/screenshot-green.jpg?v=1" alt="Spotify You playing a green album cover, with the interface tinted green" width="32%">
+  <img src="docs/screenshot-blue.jpg?v=1" alt="Spotify You playing a blue album cover, with the interface tinted blue" width="32%">
 </p>
 
 ---
@@ -29,8 +30,9 @@ backgrounds, cards, player bar, buttons and text to match it.
 
 ## Features
 
-- Album colours follow the playing track. A green cover gives a green
-  interface, as in the first screenshot above.
+- Album colours follow the playing track. The screenshots above show red
+  (*Cheetah World 3* by yuke), green (*Minecraft - Volume Alpha* by C418) and
+  blue (*HIT ME HARD AND SOFT* by Billie Eilish).
 - White, black and grey covers give a near-black, colourless interface.
   Backgrounds are capped at dark values, so the theme never turns light.
 - The sidebar, main view and player bar sit on separate rounded surfaces, with
@@ -38,6 +40,8 @@ backgrounds, cards, player bar, buttons and text to match it.
 - Play buttons use the album accent instead of Spotify green.
 - Canvas videos show the full 9:16 frame.
 - The search dropdown stays above the playlist bar when you scroll.
+
+![Spotify You playing a white album cover, with a near-black neutral interface](docs/screenshot-white.jpg?v=1)
 
 ## Use it with Spotify Theme Studio
 
@@ -48,20 +52,19 @@ covers. Its README also explains how to install the other Spicetify themes.
 
 ## Colour schemes
 
-All four start from the same dark neutral colours and follow the album cover.
+All three start from the same dark neutral colours and follow the album cover.
 
 | Scheme | Look |
 | --- | --- |
-| Spotify You | Soft glow from the album accent |
+| Spotify You | Saturated surfaces and accent, with a soft glow from the cover colour |
 | Spotify You Gradient | Diagonal gradient from up to three cover colours |
 | Spotify You Blur | The blurred cover behind the main view, dimmed for bright covers |
-| Spotify You Vibrant | Stronger saturation in surfaces and accent |
 
-| Spotify You | Gradient |
-| --- | --- |
-| ![Spotify You scheme](docs/schemes/spotify-you.jpg?v=1) | ![Gradient scheme](docs/schemes/gradient.jpg?v=1) |
-| **Blur** | **Vibrant** |
-| ![Blur scheme](docs/schemes/blur.jpg?v=1) | ![Vibrant scheme](docs/schemes/vibrant.jpg?v=1) |
+The same green cover in each scheme:
+
+| Spotify You | Gradient | Blur |
+| --- | --- | --- |
+| ![Spotify You scheme](docs/schemes/spotify-you.jpg?v=2) | ![Gradient scheme](docs/schemes/gradient.jpg?v=2) | ![Blur scheme](docs/schemes/blur.jpg?v=2) |
 
 ## Requirements
 
@@ -80,10 +83,11 @@ repository:
 ```bash
 git clone https://github.com/AquaDanCookie/Spotify-You.git
 cd Spotify-You
-./install.sh "Spotify You Vibrant"
+./install.sh
 ```
 
-Run `./install.sh` with no argument for the base scheme.
+Pass a scheme name to start on another one, for example
+`./install.sh "Spotify You Blur"`.
 
 ### Manual install
 
@@ -103,6 +107,10 @@ spicetify apply
 spicetify config color_scheme "Spotify You Blur"
 spicetify apply
 ```
+
+Version 0.1.0 had a separate `Spotify You Vibrant` scheme. Its colours are now
+the main `Spotify You` scheme. If you had Vibrant selected, switch to
+`Spotify You` with the same two commands after updating.
 
 ## Uninstall
 
