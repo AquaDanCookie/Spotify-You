@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  theme:
+    name: Theme checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check the extension and installer
+        run: |
+          node --check Extensions/spotifyYouDynamic.js
+          bash -n install.sh
+
+      - name: Check every colour scheme defines the same keys
+        run: |
+          python3 - <<'EOF'
+          import configparser, sys
+          ini = configparser.ConfigParser()
+          ini.read("SpotifyYou/color.ini")
+          keys = {name: set(ini[name]) for name in ini.sections()}
+          first = next(iter(keys.values()))
+          bad = [name for name, k in keys.items() if k != first]
+          print(f"{len(keys)} schemes, {len(first)} keys each")
+          sys.exit(f"Mismatched keys in: {bad}" if bad else 0)
+          EOF

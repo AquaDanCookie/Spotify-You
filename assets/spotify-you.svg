@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Spotify You">
+  <rect width="512" height="512" rx="120" fill="#141414"/>
+  <path d="M256 256V72a184 184 0 0 1 184 184z" fill="#F2A49B"/>
+  <path d="M256 256h184a184 184 0 0 1-184 184z" fill="#C4675E"/>
+  <path d="M256 256v184A184 184 0 0 1 72 256z" fill="#7A3A33"/>
+  <path d="M256 256H72A184 184 0 0 1 256 72z" fill="#FFDAD4"/>
+  <path d="M256 66v380M66 256h380" stroke="#141414" stroke-width="12"/>
+  <circle cx="256" cy="256" r="96" fill="#141414"/>
+  <path d="M230 214v84l70-42z" fill="#FFDAD4" stroke="#FFDAD4" stroke-width="18" stroke-linejoin="round"/>
+</svg>

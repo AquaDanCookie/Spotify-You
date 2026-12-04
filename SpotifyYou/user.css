@@ -1,0 +1,340 @@
+/* Spotify You: Spotify's desktop layout with Material You-style surfaces and album colours. */
+
+:root {
+  --sy-radius-xl: 26px;
+  --sy-radius-lg: 20px;
+  --sy-radius-md: 14px;
+  --sy-border: rgba(237, 237, 237, 0.1);
+  --sy-glow: rgba(204, 204, 204, 0.06);
+  --sy-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+html,
+body {
+  background: var(--spice-main) !important;
+}
+
+body,
+.encore-dark-theme,
+.encore-dark-theme .encore-base-set {
+  --background-base: var(--spice-main);
+  --background-highlight: var(--spice-card);
+  --background-press: var(--spice-main-secondary);
+  --background-elevated-base: var(--spice-card);
+  --background-elevated-highlight: var(--spice-main-secondary);
+  --text-base: var(--spice-text);
+  --text-subdued: var(--spice-subtext);
+  --essential-bright-accent: var(--spice-button);
+  --decorative-subdued: var(--spice-subtext);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif !important;
+  letter-spacing: -0.01em;
+}
+
+body,
+#main-view,
+#Desktop_LeftSidebar_Id,
+[data-testid="now-playing-bar"],
+.view-homeShortcutsGrid-shortcut {
+  transition: background-color 700ms ease, color 300ms ease, border-color 700ms ease;
+}
+
+#main-view {
+  position: relative;
+  background: var(--sy-main-bg, radial-gradient(1200px 620px at 12% -12%, var(--sy-glow), transparent 62%)) !important;
+  background-color: var(--spice-main) !important;
+  border: 1px solid var(--sy-border) !important;
+  border-radius: var(--sy-radius-xl) !important;
+  margin: 8px 10px 8px 0 !important;
+  overflow: hidden !important;
+}
+
+#main-view::before {
+  content: "";
+  position: absolute;
+  inset: -70px;
+  background-image: var(--sy-cover-url, none);
+  background-position: center;
+  background-size: cover;
+  filter: blur(55px) saturate(1.15) brightness(var(--sy-cover-brightness, 1));
+  opacity: var(--sy-cover-opacity, 0);
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 700ms ease;
+}
+
+#main-view > * {
+  position: relative;
+  z-index: 1;
+}
+
+.main-topBar-container {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+}
+
+[data-testid="left-sidebar"],
+#Desktop_LeftSidebar_Id,
+.main-yourLibraryX-libraryContainer {
+  background: var(--spice-sidebar) !important;
+  border: 1px solid var(--sy-border) !important;
+  border-radius: var(--sy-radius-xl) !important;
+  margin: 8px 0 8px 10px !important;
+  overflow: hidden !important;
+}
+
+.main-globalNav-navBar,
+[data-testid="global-nav-bar"] {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Keep the global nav (and its search dropdown) above the main view's
+   sticky top bar, which otherwise covers the dropdown when scrolled. */
+#global-nav-bar {
+  position: relative !important;
+  z-index: 30 !important;
+}
+
+input[type="search"],
+input[data-testid="search-input"],
+.main-globalNav-searchInput {
+  background: var(--spice-card) !important;
+  border: 1px solid var(--sy-border) !important;
+  border-radius: 999px !important;
+  color: var(--spice-text) !important;
+  padding-left: 48px !important;
+  padding-right: 96px !important;
+}
+
+.view-homeShortcutsGrid-shortcut {
+  background: var(--spice-card) !important;
+  border: 1px solid var(--sy-border) !important;
+  border-radius: var(--sy-radius-lg) !important;
+  overflow: hidden !important;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.view-homeShortcutsGrid-shortcut:hover {
+  background: var(--spice-main-secondary) !important;
+  border-color: color-mix(in srgb, var(--spice-button) 35%, transparent) !important;
+}
+
+.view-homeShortcutsGrid-imageHolder,
+.view-homeShortcutsGrid-image {
+  border-radius: var(--sy-radius-md) !important;
+  overflow: hidden !important;
+}
+
+.main-card-card,
+[data-testid="card"],
+.main-trackList-trackListRow,
+.main-heroCard-card {
+  border-radius: var(--sy-radius-lg) !important;
+  overflow: hidden !important;
+}
+
+.main-entityHeader-container,
+.main-playlistPage-tracks {
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+.main-card-card {
+  background: var(--spice-card) !important;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.main-card-card:hover {
+  transform: translateY(-2px);
+  background: var(--spice-main-secondary) !important;
+  box-shadow: var(--sy-shadow);
+}
+
+.main-card-imageContainer,
+.main-card-cardImage,
+.main-entityHeader-image,
+.main-coverSlotCollapsed-container img,
+img[src*="i.scdn.co"] {
+  border-radius: var(--sy-radius-md) !important;
+}
+
+button {
+  border-radius: 999px;
+}
+
+.main-playButton-PlayButton,
+button[data-testid="play-button"],
+button[data-testid="control-button-playpause"] {
+  background-color: var(--spice-play-button) !important;
+  color: var(--spice-main) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+.main-card-PlayButtonContainer [class*="button-primary__inner"],
+.main-card-PlayButtonContainer:hover [class*="button-primary__inner"],
+.main-card-PlayButtonContainer [class*="button-primary__inner"]:hover {
+  background-color: var(--spice-button) !important;
+  background-image: none !important;
+  color: var(--spice-main) !important;
+}
+
+.main-card-imageContainer,
+.main-card-cardImage {
+  overflow: hidden !important;
+}
+
+.main-card-imageContainer img,
+.main-cardImage-image,
+.main-card-cardImage img {
+  border-radius: 0 !important;
+}
+
+.main-button-primary,
+.main-button-secondary {
+  border-radius: 999px !important;
+}
+
+.main-nowPlayingBar-nowPlayingBar,
+[data-testid="now-playing-bar"] {
+  background: var(--spice-player) !important;
+  border: 1px solid var(--sy-border) !important;
+  border-radius: 22px !important;
+  margin: 8px 12px 12px !important;
+  box-shadow: var(--sy-shadow);
+}
+
+.main-nowPlayingBar-container {
+  background: transparent !important;
+}
+
+.playback-bar__progress-time-elapsed,
+.playback-bar__progress-time {
+  color: var(--spice-subtext) !important;
+}
+
+.main-globalNav-navLinkActive,
+.main-yourLibraryX-navLinkActive {
+  background: var(--spice-card) !important;
+  border-radius: 999px !important;
+  color: var(--spice-nav-active) !important;
+}
+
+h1,
+h2,
+h3,
+.main-entityHeader-title,
+.main-trackList-trackListRow {
+  letter-spacing: -0.02em;
+}
+
+.main-trackList-trackListRow {
+  border-radius: 12px !important;
+}
+
+.main-trackList-trackListRow:hover {
+  background: var(--spice-card) !important;
+}
+
+* {
+  scrollbar-color: var(--spice-main-secondary) transparent;
+}
+
+.main-topBar-container {
+  background: transparent !important;
+  border: none !important;
+  z-index: 10 !important;
+}
+
+.main-topBar-background {
+  background: var(--spice-main) !important;
+  border-bottom: 1px solid var(--sy-border) !important;
+}
+
+.main-card-cardContainer {
+  border-radius: var(--sy-radius-lg) !important;
+}
+
+[data-testid="right-sidebar"],
+.main-nowPlayingView-section {
+  border-radius: var(--sy-radius-lg) !important;
+  overflow: hidden !important;
+}
+
+.main-entityHeader-image,
+.main-card-cardImage {
+  object-fit: cover;
+}
+
+[role="dialog"],
+.main-contextMenu-menu,
+.main-popupModal-container {
+  border-radius: var(--sy-radius-lg) !important;
+  border: 1px solid var(--sy-border) !important;
+}
+
+hr,
+.main-trackList-trackListRow + .main-trackList-trackListRow {
+  border-color: var(--sy-border) !important;
+}
+
+/* Canvas videos are 9:16; show the whole frame without the dimming scrims. */
+:is([data-canvas-surface="true"], .canvasVideoContainerNPV) {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  aspect-ratio: 9 / 16 !important;
+  border-radius: var(--sy-radius-lg) !important;
+  overflow: hidden !important;
+}
+
+#Desktop_PanelContainer_Id div:has(> [data-canvas-surface="true"]) {
+  margin-top: -64px !important;
+}
+
+:is([data-canvas-surface="true"], .canvasVideoContainerNPV) video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+#Desktop_PanelContainer_Id div:has([data-canvas-surface="true"]) {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+:is([data-canvas-surface="true"], .canvasVideoContainerNPV) div {
+  background: none !important;
+  background-image: none !important;
+}
+
+:is([data-npv-root], #Desktop_PanelContainer_Id) div:has(> [data-canvas-surface="true"]),
+div[data-testid="NPV_Panel_OpenDiv"]
+  > div:has(.canvasVideoContainerNPV)
+  > div
+  > div:has(.canvasVideoContainerNPV) {
+  width: 100% !important;
+  max-height: none !important;
+  aspect-ratio: 9 / 16 !important;
+}
+
+:is([data-canvas-surface="true"], .canvasVideoContainerNPV)::before,
+:is([data-canvas-surface="true"], .canvasVideoContainerNPV)::after,
+div:has(> [data-canvas-surface="true"])::before,
+div:has(> [data-canvas-surface="true"])::after,
+#Desktop_PanelContainer_Id::before,
+#Desktop_PanelContainer_Id::after,
+[data-npv-root]::before,
+[data-npv-root]::after {
+  display: none !important;
+  background: transparent !important;
+}
