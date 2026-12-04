@@ -173,8 +173,11 @@ button[data-testid="control-button-playpause"] {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
 
-.main-card-PlayButtonContainer [class*="button-primary__inner"],
-.main-card-PlayButtonContainer:hover [class*="button-primary__inner"],
+/* Spotify's primary (play) buttons fade to its own green on hover and press. */
+[data-encore-id="buttonPrimary"] [class*="button-primary__inner"],
+[data-encore-id="buttonPrimary"]:hover [class*="button-primary__inner"],
+[data-encore-id="buttonPrimary"]:active [class*="button-primary__inner"],
+[data-encore-id="buttonPrimary"]:focus-visible [class*="button-primary__inner"],
 .main-card-PlayButtonContainer [class*="button-primary__inner"]:hover {
   background-color: var(--spice-button) !important;
   background-image: none !important;
