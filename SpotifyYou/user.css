@@ -75,13 +75,20 @@ body,
 }
 
 [data-testid="left-sidebar"],
-#Desktop_LeftSidebar_Id,
-.main-yourLibraryX-libraryContainer {
+#Desktop_LeftSidebar_Id {
   background: var(--spice-sidebar) !important;
   border: 1px solid var(--sy-border) !important;
   border-radius: var(--sy-radius-xl) !important;
   margin: 8px 0 8px 10px !important;
   overflow: hidden !important;
+}
+
+/* The library panel sits inside the sidebar box; a second border here drew a double outline. */
+.main-yourLibraryX-libraryContainer {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
 }
 
 .main-globalNav-navBar,
@@ -119,6 +126,30 @@ input[data-testid="search-input"],
 .view-homeShortcutsGrid-shortcut:hover {
   background: var(--spice-main-secondary) !important;
   border-color: color-mix(in srgb, var(--spice-button) 35%, transparent) !important;
+}
+
+/* Home shortcut play button: always shown, with its icon.
+   Spotify hides the inner icon span until hover, while the theme paints the
+   outer wrapper, which left an empty circle. Paint the inner span instead. */
+.view-homeShortcutsGrid-PlayButtonContainer,
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-playButton {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.view-homeShortcutsGrid-PlayButtonContainer .main-playButton-PlayButton {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-playButton {
+  background-color: var(--spice-play-button) !important;
+  color: var(--spice-main) !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3) !important;
+}
+
+.view-homeShortcutsGrid-shortcut .view-homeShortcutsGrid-playButton svg {
+  fill: var(--spice-main) !important;
 }
 
 .view-homeShortcutsGrid-imageHolder,
@@ -200,8 +231,7 @@ button[data-testid="control-button-playpause"] {
   border-radius: 999px !important;
 }
 
-.main-nowPlayingBar-nowPlayingBar,
-[data-testid="now-playing-bar"] {
+.main-nowPlayingBar-nowPlayingBar {
   background: var(--spice-player) !important;
   border: 1px solid var(--sy-border) !important;
   border-radius: 22px !important;
@@ -209,8 +239,14 @@ button[data-testid="control-button-playpause"] {
   box-shadow: var(--sy-shadow);
 }
 
-.main-nowPlayingBar-container {
+/* The outer player wrapper only holds the bar above; styling both drew a double outline. */
+.main-nowPlayingBar-container,
+[data-testid="now-playing-bar"] {
   background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
 }
 
 .playback-bar__progress-time-elapsed,
@@ -340,4 +376,40 @@ div:has(> [data-canvas-surface="true"])::after,
 [data-npv-root]::after {
   display: none !important;
   background: transparent !important;
+}
+
+/* Now-playing bar cover: clip once at the outer container so the wrappers'
+   own backgrounds and square shadow can't show in the rounded corners. */
+.main-nowPlayingWidget-coverArtContainer,
+.main-nowPlayingWidget-coverArtButton,
+.main-nowPlayingWidget-coverArt,
+.main-nowPlayingWidget-coverArt .cover-art {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.main-nowPlayingWidget-coverArt img,
+.main-nowPlayingWidget-coverArt .apple-animated-cover {
+  border-radius: 0 !important;
+}
+
+/* Full-size cover pop-up: solid panel instead of a see-through outline. */
+.ReactModalPortal [role="dialog"]:has([role="img"] img) {
+  background: var(--spice-card) !important;
+  border: 1px solid var(--sy-border) !important;
+  border-radius: var(--sy-radius-lg) !important;
+  padding: 12px 12px 6px !important;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6) !important;
+  overflow: hidden !important;
+}
+
+.ReactModalPortal [role="dialog"] [role="img"]:has(img) {
+  border-radius: var(--sy-radius-md) !important;
+  overflow: hidden !important;
+}
+
+.ReactModalPortal [role="dialog"] [role="img"] img {
+  border-radius: 0 !important;
 }
