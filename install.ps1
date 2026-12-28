@@ -39,7 +39,7 @@ function Test-StoreSpotify([string]$Config) {
     foreach ($folder in $folders) {
         if (Test-Path -LiteralPath (Join-Path $folder 'Spotify.exe')) { return $false }
     }
-    try { return [bool](Get-AppxPackage -Name 'SpotifyAB.SpotifyMusic') } catch { return $false }
+    return Test-Path -Path (Join-Path $env:LOCALAPPDATA 'Packages\SpotifyAB.SpotifyMusic_*')
 }
 
 $spicetify = Find-Spicetify

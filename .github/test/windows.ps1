@@ -38,6 +38,12 @@ $config = "$work\Roaming\spicetify"
 Assert ((Install '"No Such Scheme"') -ne 0) 'an unknown scheme is refused'
 Assert (-not (Test-Path "$config\Themes\SpotifyYou")) 'nothing is copied for an unknown scheme'
 
+New-Item -ItemType Directory "$work\Local\Packages\SpotifyAB.SpotifyMusic_test" | Out-Null
+Rename-Item "$work\Roaming\Spotify" 'Spotify.off'
+Assert ((Install '') -ne 0) 'a Microsoft Store only setup is refused'
+Assert (-not (Test-Path "$config\Themes\SpotifyYou")) 'nothing is copied for the Microsoft Store version'
+Rename-Item "$work\Roaming\Spotify.off" 'Spotify'
+
 Assert ((Install '') -eq 0) 'install.cmd succeeds'
 foreach ($pair in @(
         @('SpotifyYou\user.css', 'Themes\SpotifyYou\user.css'),
