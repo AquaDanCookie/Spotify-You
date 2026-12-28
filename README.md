@@ -12,7 +12,7 @@
 <p align="center">
   <img alt="CSS" src="https://emblem.xdan.cc/badge.svg?label=css&amp;message=3&amp;look=connected&amp;labelColor=%233D3D3D&amp;color=%23F2A49B&amp;icon=css">
   <img alt="JavaScript" src="https://emblem.xdan.cc/badge.svg?label=javascript&amp;message=ES2020&amp;look=connected&amp;labelColor=%233D3D3D&amp;color=%23F2A49B&amp;icon=javascript">
-  <img alt="Platform" src="https://emblem.xdan.cc/badge.svg?label=platform&amp;message=Linux&amp;look=connected&amp;labelColor=%233D3D3D&amp;color=%23F2A49B&amp;icon=linux">
+  <img alt="Platform: Linux and Windows" src="https://emblem.xdan.cc/badge.svg?label=platform&amp;message=Linux%20%7C%20Windows&amp;look=connected&amp;labelColor=%233D3D3D&amp;color=%23F2A49B&amp;icon=linux">
   <img alt="License" src="https://emblem.xdan.cc/badge.svg?label=license&amp;message=MIT&amp;look=connected&amp;labelColor=%233D3D3D&amp;color=%23F2A49B&amp;icon=material-symbols:license">
 </p>
 
@@ -68,17 +68,23 @@ The same green cover in each scheme:
 
 ## Requirements
 
-- Linux with the Spotify desktop client.
+- Linux, or Windows 10 or 11, with the Spotify desktop client.
 - [Spicetify](https://spicetify.app). Tested with Spicetify 2.46.7 and Spotify
   1.3.8 installed through `spotify-launcher` on CachyOS.
 - Flatpak and Snap installs of Spotify have not been tested.
+- On Windows, Spotify from the
+  [installer on spotify.com](https://www.spotify.com/download/windows/). Spicetify
+  does not fully support the Microsoft Store version, so `install.cmd` stops when
+  it finds only that one.
 - The theme uses the Inter font if it is installed.
 
 ## Install
 
-Download the latest archive from
-[Releases](https://github.com/AquaDanCookie/Spotify-You/releases), or clone the
-repository:
+### Linux
+
+Download `Spotify-You-<version>-linux.tar.gz` from
+[Releases](https://github.com/AquaDanCookie/Spotify-You/releases), unpack it and
+run `./install.sh`, or clone the repository:
 
 ```bash
 git clone https://github.com/AquaDanCookie/Spotify-You.git
@@ -89,7 +95,28 @@ cd Spotify-You
 Pass a scheme name to start on another one, for example
 `./install.sh "Spotify You Blur"`.
 
+### Windows
+
+1. Install [Spicetify](https://spicetify.app/docs/getting-started) if you do not
+   have it yet, and start Spotify once so it can sign in.
+2. Download `Spotify-You-<version>-windows.zip` from
+   [Releases](https://github.com/AquaDanCookie/Spotify-You/releases) and extract
+   it.
+3. Double-click `install.cmd`. Windows may ask you to confirm because the file
+   came from the internet.
+
+To start on another scheme, open a terminal in the extracted folder:
+
+```powershell
+.\install.cmd "Spotify You Blur"
+```
+
+Use a normal terminal, not one opened as administrator. Spicetify refuses to run
+with administrator rights.
+
 ### Manual install
+
+Linux:
 
 ```bash
 CONFIG="$(dirname "$(spicetify -c)")"
@@ -101,7 +128,24 @@ spicetify config extensions spotifyYouDynamic.js
 spicetify apply
 ```
 
+Windows, in PowerShell:
+
+```powershell
+$config = "$env:APPDATA\spicetify"
+New-Item -ItemType Directory -Force "$config\Themes\SpotifyYou", "$config\Extensions"
+Copy-Item SpotifyYou\user.css, SpotifyYou\color.ini "$config\Themes\SpotifyYou"
+Copy-Item Extensions\spotifyYouDynamic.js "$config\Extensions"
+spicetify config current_theme SpotifyYou color_scheme "Spotify You" inject_css 1 replace_colors 1
+spicetify config extensions spotifyYouDynamic.js
+spicetify apply
+```
+
+If this is your first Spicetify theme, run `spicetify backup apply` instead of
+`spicetify apply`.
+
 ## Switch schemes
+
+These commands are the same on Linux and Windows.
 
 ```bash
 spicetify config color_scheme "Spotify You Blur"
@@ -120,8 +164,26 @@ spicetify config extensions spotifyYouDynamic.js-
 spicetify apply
 ```
 
+To delete the copied files as well, on Linux:
+
+```bash
+CONFIG="$(dirname "$(spicetify -c)")"
+rm -r "$CONFIG/Themes/SpotifyYou" "$CONFIG/Extensions/spotifyYouDynamic.js"
+```
+
+On Windows, in PowerShell:
+
+```powershell
+Remove-Item -Recurse "$env:APPDATA\spicetify\Themes\SpotifyYou"
+Remove-Item "$env:APPDATA\spicetify\Extensions\spotifyYouDynamic.js"
+```
+
 ## Known limitations
 
+- The look on Windows has not been checked with a running Spotify client. GitHub's
+  Windows runner tests the installer and the Spicetify settings, with
+  `spicetify apply` replaced by a stand-in. The theme leaves the space Spotify
+  reserves for the Windows minimise, maximise and close buttons untouched.
 - Colours follow the playing track, not the page you are viewing. Album and
   playlist headers keep Spotify's own gradient.
 - Editing colours in Theme Studio creates a `SpotifyYou Custom` copy. The album

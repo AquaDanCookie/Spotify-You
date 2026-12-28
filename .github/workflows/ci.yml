@@ -10,11 +10,18 @@ permissions:
 
 jobs:
   theme:
-    name: Theme checks
-    runs-on: ubuntu-latest
+    name: Theme checks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check the extension and installer
         run: |
@@ -23,7 +30,7 @@ jobs:
 
       - name: Check every colour scheme defines the same keys
         run: |
-          python3 - <<'EOF'
+          python - <<'EOF'
           import configparser, sys
           ini = configparser.ConfigParser()
           ini.read("SpotifyYou/color.ini")
@@ -33,3 +40,12 @@ jobs:
           print(f"{len(keys)} schemes, {len(first)} keys each")
           sys.exit(f"Mismatched keys in: {bad}" if bad else 0)
           EOF
+
+      - name: Run install.sh with Spicetify
+        if: runner.os == 'Linux'
+        run: .github/test/linux.sh .
+
+      - name: Run install.cmd with Spicetify
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: .github\test\windows.ps1 -Folder .
